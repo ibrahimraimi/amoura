@@ -14,58 +14,67 @@ Amoura is an interactive relationship app built with Next.js that helps couples 
 
 ## Tech Stack
 
-- [Next.js](https://nextjs.org) (App Router)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/) for styling
-- [Shadcn UI](https://ui.shadcn.com/) for UI components
-- [Lucide React](https://lucide.dev/) for icons
+- **Framework**: [Next.js](https://nextjs.org) (App Router)
+- **Package Manager**: [Bun](https://bun.sh/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **UI Components**: [Shadcn UI](https://ui.shadcn.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Testing**: [Vitest](https://vitest.dev/) & React Testing Library
+- **Containerization**: [Docker](https://www.docker.com/)
+
+## Architecture
+
+The project follows a modular architecture:
+- **Hooks**: Business logic is encapsulated in custom hooks (e.g., `useAmouraGame`).
+- **Components**: UI is broken down into small, reusable components in the `components/` directory.
+- **Utils**: Pure helper functions are centralized in `lib/utils.ts`.
+- **Types**: Shared TypeScript interfaces are defined in `types/index.ts`.
 
 ## Getting Started
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the application.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load custom fonts.
-
-## Development
-
 ### Prerequisites
 
-- Node.js 18+
-- npm, yarn, or bun
+- [Bun](https://bun.sh/) installed locally
+- Docker (optional, for containerized deployment)
 
 ### Installation
 
 1. Clone the repository:
-
-```bash
-git clone https://github.com/ibrahimraimi/amoura.git
-cd amoura
-```
+   ```bash
+   git clone https://github.com/ibrahimraimi/amoura.git
+   cd amoura
+   ```
 
 2. Install dependencies:
-
-```bash
-npm install
-# or
-yarn
-# or
-bun install
-```
+   ```bash
+   bun install
+   ```
 
 3. Start the development server:
+   ```bash
+   bun run dev
+   ```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the application.
+
+## Testing
+
+Run the integration test suite:
+```bash
+bun run test
+```
+
+## Docker Support
+
+You can run the application using Docker:
 
 ```bash
-npm run dev
+# Build the image
+docker compose build
+
+# Run the container
+docker compose up -d
 ```
+
+The application will be available at `http://localhost:3000`.
